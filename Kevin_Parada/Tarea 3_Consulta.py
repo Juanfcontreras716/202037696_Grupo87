@@ -28,7 +28,8 @@ print("Consulta de Registros - Sensor BME680 ")
 print(f"Limite de consultas activo: {max_busquedas}\n")
 
 while contador_busquedas < max_busquedas:
-    entrada = input("Ingrese direccion hexadecimal (ej: 0x60) o escriba 'salir': ")
+    entrada = input(
+        "Ingrese direccion hexadecimal (ej: 0x60) o escriba 'salir': ")
     # Salida controlada
     if entrada.lower() == "salir":
         print("Sesion finalizada por el usuario.")
@@ -43,7 +44,8 @@ while contador_busquedas < max_busquedas:
         print(f"  Limite Operativo  : {registro['limit']}")
         print("-" * 45 + "\n")
     else:
-        print(f"\nADVERTENCIA: La direccion '{entrada}' NO existe en el mapa de memoria.")
+        print(
+            f"\nADVERTENCIA: La direccion '{entrada}' NO existe en el mapa de memoria.")
         print("Direcciones validas: 0x60, 0x61, 0x62\n")
     contador_busquedas += 1
 

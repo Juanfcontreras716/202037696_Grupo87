@@ -31,24 +31,28 @@ def consultar_registros_mppt():
     intentos_actuales = 0
 
     while intentos_actuales < intentos_maximos:
-        entrada_usuario = input("\nIngrese la dirección hexadecimal del registro a consultar: ").strip()
+        entrada_usuario = input(
+            "\nIngrese la dirección hexadecimal del registro a consultar: ").strip()
 
         # Interacción dinámica utilizando el método seguro .get()
         resultado_registro = mppt_phocos.get(entrada_usuario)
 
         if resultado_registro is not None:
-            print(f"\n[ÉXITO] Registro encontrado en la dirección '{entrada_usuario}':")
+            print(
+                f"\n[ÉXITO] Registro encontrado en la dirección '{entrada_usuario}':")
             for sub_clave, valor in resultado_registro.items():
                 print(f"  -> {sub_clave}: {valor}")
             break
         else:
             intentos_actuales += 1
             restantes = intentos_maximos - intentos_actuales
-            print(f"[ERROR CONTROLADO] La dirección '{entrada_usuario}' no existe en el mapa de memoria.")
+            print(
+                f"[ERROR CONTROLADO] La dirección '{entrada_usuario}' no existe en el mapa de memoria.")
             if restantes > 0:
                 print(f"Te quedan {restantes} intento(s).")
             else:
-                print("\n[AVISO DE SEGURIDAD] Límite máximo de intentos alcanzado. Finalizando ejecución.")
+                print(
+                    "\n[AVISO DE SEGURIDAD] Límite máximo de intentos alcanzado. Finalizando ejecución.")
 
 
 if __name__ == "__main__":
