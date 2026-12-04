@@ -45,15 +45,14 @@ while contador_busquedas < max_busquedas:
         print("-" * 45 + "\n")
     else:
         print(
-            f"\nADVERTENCIA: La direccion '{entrada}' NO existe en el mapa de memoria.")
-    f"\nADVERTENCIA: La direccion '{entrada}' "
-    f"NO existe en el mapa de memoria."
-)
+            f"\nADVERTENCIA: La direccion '{entrada}' "
+            f"NO existe en el mapa de memoria."
+        )
         print("Direcciones validas: 0x60, 0x61, 0x62\n")
     contador_busquedas += 1
 
 if contador_busquedas >= max_busquedas:
     print(
-    "Limite de consultas alcanzado. "
-    "Programa finalizado para proteger memoria."
-)
+        "Limite de consultas alcanzado. "
+        "Programa finalizado para proteger memoria."
+    )
