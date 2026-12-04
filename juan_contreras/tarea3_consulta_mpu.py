@@ -38,7 +38,7 @@ while intentos < MAX_INTENTOS:
     if datos is None:
         restantes = MAX_INTENTOS - intentos
         print(f"Registro '{consulta}' no encontrado. "
-              f"Intentos restantes: {restantes}")  
+              f"Intentos restantes: {restantes}")
     else:
         print(f"Dirección:      {direccion}")
         print(f"Registro:       {datos.get('register_name', 'N/D')}")
