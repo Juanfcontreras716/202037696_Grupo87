@@ -18,9 +18,9 @@ registro_mpu = {
 
 MAX_INTENTOS = 5
 intentos = 0
-
+MENSAJE = "Dirección hex (ej. 0x3B) o nombre ('salir' para terminar): "
 while intentos < MAX_INTENTOS:
-    consulta = input("Dirección hex (ej. 0x3B) o nombre de registro ('salir' para terminar): ").strip()
+    consulta = input(MENSAJE).strip()
     if consulta.lower() == "salir":
         break
     intentos += 1
@@ -36,7 +36,9 @@ while intentos < MAX_INTENTOS:
                 break
 
     if datos is None:
-        print(f"Registro '{consulta}' no encontrado. Intentos restantes: {MAX_INTENTOS - intentos}")
+        restantes = MAX_INTENTOS - intentos
+        print(f"Registro '{consulta}' no encontrado. "
+              f"Intentos restantes: {restantes}")  
     else:
         print(f"Dirección:      {direccion}")
         print(f"Registro:       {datos.get('register_name', 'N/D')}")
