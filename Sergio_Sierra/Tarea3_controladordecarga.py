@@ -60,4 +60,3 @@ def consultar_registros_mppt():
 
 if __name__ == "__main__":
     consultar_registros_mppt()
-    
