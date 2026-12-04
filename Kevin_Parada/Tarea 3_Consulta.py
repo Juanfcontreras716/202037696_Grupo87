@@ -51,7 +51,7 @@ while contador_busquedas < max_busquedas:
     contador_busquedas += 1
 
 if contador_busquedas >= max_busquedas:
-    printprint(
+    print(
     "Limite de consultas alcanzado. "
     "Programa finalizado para proteger memoria."
 )
